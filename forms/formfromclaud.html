@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f4f3ef;
+    color: #1a1a18;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    border: 0.5px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #444;
+  }
+
+  .brand-text {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  .brand-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #1a1a18;
+    line-height: 1.2;
+  }
+
+  .section {
+    background: #fff;
+    border: 0.5px solid #ddd;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .field {
+    margin-bottom: 1rem;
+  }
+
+  .field:last-child { margin-bottom: 0; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 5px;
+    font-weight: 500;
+  }
+
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=password],
+  .field input[type=tel],
+  .field input[type=date],
+  .field input[type=time],
+  .field input[type=month],
+  .field input[type=week],
+  .field input[type=search],
+  .field textarea,
+  .field select {
+    width: 100%;
+    font-size: 14px;
+    padding: 8px 10px;
+    border: 0.5px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a1a18;
+    outline: none;
+    transition: border-color .15s;
+    font-family: inherit;
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 72px;
+  }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .hint {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 4px;
+  }
+
+  .radio-group,
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .radio-group label,
+  .check-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #1a1a18;
+    cursor: pointer;
+    font-weight: 400;
+    background: #f4f3ef;
+    border: 0.5px solid #ddd;
+    border-radius: 8px;
+    padding: 6px 12px;
+    transition: border-color .15s;
+  }
+
+  .radio-group label:hover,
+  .check-group label:hover { border-color: #aaa; }
+
+  .radio-group input,
+  .check-group input { accent-color: #1a1a18; }
+
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .range-row input[type=range] {
+    flex: 1;
+    accent-color: #1a1a18;
+  }
+
+  .range-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .color-row input[type=color] {
+    width: 40px;
+    height: 36px;
+    border-radius: 8px;
+    border: 0.5px solid #ccc;
+    cursor: pointer;
+    padding: 2px;
+    background: #fff;
+  }
+
+  .color-swatch-label {
+    font-size: 13px;
+    color: #555;
+    font-family: monospace;
+  }
+
+  .file-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 0.5px dashed #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #555;
+    transition: background .15s;
+  }
+
+  .file-label:hover { background: #f4f3ef; }
+  .file-label input { display: none; }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .btn-primary {
+    flex: 1;
+    padding: 10px;
+    background: #1a1a18;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity .15s;
+    font-family: inherit;
+  }
+
+  .btn-primary:hover { opacity: .85; }
+
+  .btn-secondary {
+    padding: 10px 18px;
+    background: transparent;
+    color: #555;
+    border: 0.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .15s;
+    font-family: inherit;
+  }
+
+  .btn-secondary:hover { background: #f4f3ef; }
+
+  .btn-alt {
+    padding: 10px 18px;
+    background: transparent;
+    color: #555;
+    border: 0.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @media (max-width: 480px) {
+    .two { grid-template-columns: 1fr; }
+    .actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-school"></i></div>
+    <div>
+      <div class="brand-text">Enrollment</div>
+      <div class="brand-title">Student Registration</div>
+    </div>
+  </div>
+
+  <form>
+
+    <!-- Personal Info -->
+    <div class="section">
+      <div class="section-label">Personal info</div>
+
+      <div class="two">
+        <div class="field">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" name="fname" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com">
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password">
+        </div>
+        <div class="field">
+          <label for="phone_number">Phone number</label>
+          <input type="tel" id="phone_number" name="phone_number" placeholder="07X-XXXXXXX">
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="birthday">Date of birth</label>
+          <input type="date" id="birthday" name="birthday">
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="other"> Other</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course Preferences -->
+    <div class="section">
+      <div class="section-label">Course preferences</div>
+
+      <div class="two">
+        <div class="field">
+          <label for="time">Preferred class time</label>
+          <input type="time" id="time" name="time">
+        </div>
+        <div class="field">
+          <label for="jmonth">Joining month</label>
+          <input type="month" id="jmonth" name="jmonth">
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="pweek">Preferred week</label>
+          <input type="week" id="pweek" name="pweek">
+        </div>
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" name="course">
+            <option value="">Select a course…</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="python">Python</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Languages known</label>
+        <div class="check-group">
+          <label><input type="checkbox" name="language" value="HTML"> HTML</label>
+          <label><input type="checkbox" name="language" value="CSS"> CSS</label>
+          <label><input type="checkbox" name="language" value="PYTHON"> Python</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="slevel">Skill level</label>
+        <div class="range-row">
+          <input type="range" id="slevel" name="slevel" min="0" max="100" value="50" step="1"
+            oninput="document.getElementById('slevel-val').textContent = this.value">
+          <span class="range-val" id="slevel-val">50</span>
+        </div>
+        <div class="hint">0 = beginner · 100 = expert</div>
+      </div>
+
+      <div class="field">
+        <label for="language1">Mother tongue</label>
+        <textarea id="language1" name="language1" rows="2" placeholder="e.g. Sinhala, Tamil, English…"></textarea>
+      </div>
+    </div>
+
+    <!-- Location & Extras -->
+    <div class="section">
+      <div class="section-label">Location &amp; extras</div>
+
+      <div class="two">
+        <div class="field">
+          <label for="city">City</label>
+          <input type="text" id="city" name="city" placeholder="Colombo">
+        </div>
+        <div class="field">
+          <label for="code">Referral code</label>
+          <input type="text" id="code" name="code" placeholder="e.g. REF-2026">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="2" placeholder="Enter your address"></textarea>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <label for="site">Search website</label>
+          <input type="search" id="site" name="site" placeholder="Search…">
+        </div>
+        <div class="field">
+          <label>Favourite color</label>
+          <div class="color-row">
+            <input type="color" id="color" name="color" value="#1D9E75"
+              oninput="document.getElementById('color-name').textContent = this.value">
+            <span class="color-swatch-label" id="color-name">#1D9E75</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Profile photo</label>
+        <label class="file-label" for="photo">
+          <i class="ti ti-upload" style="font-size:18px"></i>
+          <span id="file-btn-text">Choose a file…</span>
+          <input type="file" id="photo" name="photo" accept=".jpeg,.jpg,.pdf,.doc,.img"
+            onchange="document.getElementById('file-btn-text').textContent = this.files[0] ? this.files[0].name : 'Choose a file…'">
+        </label>
+        <div class="hint">Accepted: JPEG, PDF, DOC, IMG</div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button type="reset" class="btn-secondary">Reset</button>
+      <button type="submit" class="btn-primary">Submit registration</button>
+      <button type="button" class="btn-alt">Click me</button>
+    </div>
+
+  </form>
+</div>
+</body>
+</html>
